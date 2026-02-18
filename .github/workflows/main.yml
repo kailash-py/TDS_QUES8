@@ -1,0 +1,25 @@
+name: IITM Security and Cache Check
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 23f2005552@ds.study.iitm.ac.in
+        run: echo "Finalizing for Kailash Kumar Hedaoo"
+
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-047c730
+
+      - name: prime-cache-047c730
+        run: echo "Cache status is ${{ steps.cache-step.outputs.cache-hit }}"
